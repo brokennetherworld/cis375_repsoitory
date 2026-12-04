@@ -1,72 +1,191 @@
-<!-- This is the file chapter17.html -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-    <meta name="description"
-          content="Explore technology, careers, and innovation.">
-    <title>Buffalo State Technology Showcase</title>
-    <link rel="stylesheet" href="chapter17.css">
-</head>
-<body>
-    <a class="skip" href="#main">Skip to main content</a>
-    <header id="home">
-        <h1>Buffalo State Technology Showcase</h1>
-        <p>Explore. Create. Innovate.</p>
-    </header>
-    <nav aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#technology">Technology</a>
-        <a href="#careers">Careers</a>
-        <a href="#resources">Resources</a>
-    </nav>
-    <main id="main">
-        <section class="hero">
-            <h2>Discover the Future of Technology</h2>
-            <p>Technology connects people, ideas,
-               education, and innovation across disciplines.</p>
-        </section>
-        <section id="technology" class="cards">
-            <article class="card">
-                <h3>Web Development</h3>
-                <p>Create responsive and accessible
-                   websites using HTML and CSS.</p>
-            </article>
-            <article class="card">
-                <h3>Cybersecurity</h3>
-                <p>Protect information, systems,
-                   and computer networks.</p>
-            </article>
-            <article class="card">
-                <h3>Data Analytics</h3>
-                <p>Transform data into meaningful
-                   insights and business decisions.</p>
-            </article>
-        </section>
-        <section id="careers">
-            <h2>Technology Career Opportunities</h2>
-            <ul>
-                <li>Web Developer</li>
-                <li>Cybersecurity Analyst</li>
-                <li>Database Administrator</li>
-                <li>Systems Analyst</li>
-                <li>Data Scientist</li>
-            </ul>
-        </section>
-        <section id="resources" class="resources">
+/* CHAPTER 17 - WEBSITE DEPLOYMENT - chapter17.css */
 
-            <h2>Ready to Launch Your Website?</h2>
-            <p>Publish your website using GitHub Pages!</p>
-            <a class="button" href="https://pages.github.com/">
-                Explore GitHub Pages
-            </a>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2026 CIS 375 Web Design | Chapter 17</p>
-        <a href="#home">Back to Top</a>
-    </footer>
-</body>
-</html>
+/* Fixed universal selector from "-" to "*" so box-sizing applies globally */
+* {
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'magnificchaos.woff';
+    src: url('magnificchaos.woff2') format('woff2'),
+         url('magnificchaos.woff') format('woff');
+    font-weight: bold;
+    /* Replaced invalid "solid" value with "normal" */
+    font-style: normal;
+    font-display: swap;
+
+}
+
+body {
+    margin: 0;
+    font-family: 'magnificchaos.woff', sans-serif;
+    /* Set readable base font size instead of 50px */
+    font-size: 1rem;
+    background-color: black;
+    color: white;
+    /* Fixed "-webkit-smoothing" typo to "-webkit-font-smoothing" */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+header {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 4rem;
+    /* Removed invalid "font-style: solid" */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    background-color: black;
+    padding: 1rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 1.5rem;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+    color: white;
+}
+
+h3 {
+    /* Kept h3 above paragraph size for proper heading hierarchy */
+    font-size: 1.25rem;
+    color: white;
+}
+
+p {
+    /* Adjusted from 2rem to 1rem so body text stays readable */
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.hero {
+    text-align: center;
+    padding: 1rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.0rem;
+}
+
+.card {
+    background-color: #b80000;
+    padding: 1.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0px;
+    box-shadow: 0 3px 6px #0002;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.resources {
+    background-color: #b80000;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 0px;
+}
+
+.button {
+    display: inline-block;
+    background-color: #b80000;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 0px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #242424;
+}
+
+a:focus-visible {
+    outline: 3px solid #ffdd00;
+    outline-offset: 4px;
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    left: 1rem;
+    top: 1rem;
+    background-color: white;
+    color: black;
+    padding: 10px;
+    z-index: 10;
+}
+
+footer {
+    background-color: #b80000;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+footer a {
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    header h1 {
+        font-size: 3.0rem;
+
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card, .button {
+        transition: none;
+    }
+}
